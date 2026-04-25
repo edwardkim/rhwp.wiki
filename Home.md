@@ -39,3 +39,21 @@ hwp 프로그램은 그런 면에서 꽤나 흥미로운 소프트웨어라고 �
 ## 최종 목적
 
 v 3.0.0 이 되면 사람 뿐만 아니라 ai 모델과 에이전트들도 자유롭게 모두의 한글을 사용해서 PDF 가 아닌 한글로 문서를 만들 수 있게 하는 것입니다.
+
+---
+
+## 문서 안내
+
+### 방법론·기여
+
+- [Hyper-Waterfall 문서 체계 가이드](Hyper%E2%80%90Waterfall-%EB%AC%B8%EC%84%9C-%EC%B2%B4%EA%B3%84-%EA%B0%80%EC%9D%B4%EB%93%9C) — rhwp 의 문서 구조가 왜 이렇게 설계되었는지
+- [Investigation / Spike PR 가이드](Investigation-PR-%EA%B0%80%EC%9D%B4%EB%93%9C) — "조사도 머지 가능합니다" 패턴
+
+### HWP 기술 자료
+
+- [HWP 5.0 Spec Errata](HWP-5.0-Spec-Errata) — 공식 스펙 문서 vs 실제 바이너리 불일치 29건 (rhwp 발견 자료, 자유 참고)
+- [HWP LINE_SEG vpos 이해](HWP-LINE_SEG-vpos-%EC%9D%B4%ED%95%B4) — 페이지 수 차이의 원인이 되는 LINE_SEG 정보 설명
+
+### 법률·정책
+
+- [Legal FAQ](Legal-FAQ)
