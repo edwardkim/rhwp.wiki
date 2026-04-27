@@ -54,6 +54,7 @@ v 3.0.0 이 되면 사람 뿐만 아니라 ai 모델과 에이전트들도 자�
 - [HWP 5.0 Spec Errata](HWP-5.0-Spec-Errata) — 공식 스펙 문서 vs 실제 바이너리 불일치 30건 (rhwp 발견 자료, 자유 참고)
 - [HWP LINE_SEG vpos 이해](HWP-LINE_SEG-vpos-%EC%9D%B4%ED%95%B4) — 페이지 수 차이의 원인이 되는 LINE_SEG 정보 설명
 - [HWP 탭 리더(Tab Leader) 렌더링](HWP-Tab-Leader-Rendering) — 목차 점선 리더 + RIGHT 탭 시멘틱 (한컴 의도 재해석) — 외부 기여자 [@seanshin](https://github.com/seanshin) 분석
+- [한컴 PDF 환경 의존성](%ED%95%9C%EC%BB%B4-PDF-%ED%99%98%EA%B2%BD-%EC%9D%98%EC%A1%B4%EC%84%B1) — 한컴 PDF 출력은 환경별 (도구/버전/OS/출력 방법) 로 결과가 다름. 정답지로 사용 불가. 컨트리뷰터 / 메인테이너 검증 정책 정리
 
 ### 법률·정책
 
