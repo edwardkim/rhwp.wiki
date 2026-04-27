@@ -59,6 +59,7 @@ v 3.0.0 이 되면 사람 뿐만 아니라 ai 모델과 에이전트들도 자�
 ### 사용 가이드
 
 - [Export API 사용 가이드](Export-API-%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C) — `exportHwp() / exportHwpx()` bytes 반환 → 서버 업로드 / 로컬 저장 / 진행률 표시 등 시나리오별 예시
+- [Cloudflared 로 rhwp-studio 외부 HTTPS 접근](Cloudflared-%EB%A1%9C-rhwp-studio-%EC%99%B8%EB%B6%80-HTTPS-%EC%A0%91%EA%B7%BC) — vite dev server 를 본인 도메인 HTTPS 로 노출 (개인 / 임시 용도). 보안 주의사항 포함. [@NoteBlockMR](https://github.com/NoteBlockMR) 제안 기반
 
 ### 법률·정책
 
