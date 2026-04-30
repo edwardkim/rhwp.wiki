@@ -1,6 +1,6 @@
 # HWP 그림 Crop Scale 룰 — 표준 75 HU/px (DPI 96)
 
-> HWP 의 `pic.crop` 좌표 (HWPUNIT) 와 BinData 의 PNG/JPEG 픽셀 사이 변환에 적용해야 할 명세 룰. 이 룰을 벗어난 산수는 시각 회귀를 유발한다.
+> HWP 의 `pic.crop` 좌표 (HWPUNIT) 와 BinData 의 PNG/JPEG 픽셀 사이 변환에 적용해야 할 명세 룰. 이 룰을 벗어난 계산식은 시각 회귀를 유발한다.
 
 ## 한 줄 룰
 
@@ -63,7 +63,7 @@ let src_h = (cb - ct) as f64 / scale_y;
 
 ## 회귀 origin 사례 — Task #430
 
-**잘못된 산수** (PR #434 / Task #430, commit `a5541f9`):
+**잘못된 계산** (PR #434 / Task #430, commit `a5541f9`):
 
 ```rust
 // scale 을 image 가 원본이라는 가정 하에 계산
@@ -71,15 +71,15 @@ scale_x = orig_w_hu / img_w_px   // 14119 / 169 = 83.54 HU/px
 src_w = (cr - cl) / scale_x      // 12660 / 83.54 = 151.54 (image 폭의 89.66%)
 ```
 
-이 산수는 **케이스 B (exam_kor 헤더) 만 정합**. 케이스 A (k-water pi=31 등) 에서는 image 의 좌측 89.66% 만 viewBox 에 매핑되어 외부 박스에 1.069배 stretch — **이미지가 확대된 모습으로 표시**.
+이 계산식은 **케이스 B (exam_kor 헤더) 만 정합**. 케이스 A (k-water pi=31 등) 에서는 image 의 좌측 89.66% 만 viewBox 에 매핑되어 외부 박스에 1.069배 stretch — **이미지가 확대된 모습으로 표시**.
 
 작업지시자 통찰: *"이미지 컨트롤의 크기는 같지만, 한컴은 전체 이미지가 커진 것이고, rhwp 는 이미지를 crop 시킨 후 확대하는 잘못된 해석"*.
 
-이는 단일 케이스 (케이스 B) 정합에 맞춘 PR 가 다른 케이스 (케이스 A) 에서 회귀를 유발한 사례다. 명세 룰 (75 HU/px) 을 벗어난 산수가 회귀의 원인.
+이는 단일 케이스 (케이스 B) 정합에 맞춘 PR 가 다른 케이스 (케이스 A) 에서 회귀를 유발한 사례다. 명세 룰 (75 HU/px) 을 벗어난 계산식이 회귀의 원인.
 
 ## 정정 (Task #477)
 
-`compute_image_crop_src` 를 표준 룰 단일 산수로 정합화. `original_size_hu` 인자는 라운드트립 보존 메타로만 유지하며 산수에는 사용하지 않는다.
+`compute_image_crop_src` 를 표준 룰 단일 계산식으로 정합화. `original_size_hu` 인자는 라운드트립 보존 메타로만 유지하며 계산에는 사용하지 않는다.
 
 ```rust
 pub(crate) fn compute_image_crop_src(
@@ -104,7 +104,7 @@ pub(crate) fn compute_image_crop_src(
 
 이미지 처리 PR 머지 시 다음 항목을 확인:
 
-1. **HWP 표준 DPI 96 (75 HU/px) 룰 정합** — `compute_image_crop_src` 의 scale 산수가 표준 룰 외 다른 산수면 재검토
+1. **HWP 표준 DPI 96 (75 HU/px) 룰 정합** — `compute_image_crop_src` 의 scale 계산식이 표준 룰 외 다른 식이면 재검토
 2. **두 케이스 모두 시각 검증** — 단위 테스트 + 작업지시자 시각 판정 게이트 둘 다 필요:
    - 케이스 A: k-water-rfp pi=31 (PNG = crop 후 image)
    - 케이스 B: exam_kor 헤더 (PNG = 원본 image)
@@ -127,4 +127,4 @@ pub(crate) fn compute_image_crop_src(
 
 ## 일반화된 원칙
 
-> **명세 룰 우선** — HWP 표준 (1 inch = 7200 HU = 96 px) 은 명세이며, image 처리에서 일관 적용해야 한다. PR 의 정정이 일부 케이스를 정정해도 **명세 룰을 벗어난 산수**라면 다른 케이스에서 회귀 위험이 있다.
+> **명세 룰 우선** — HWP 표준 (1 inch = 7200 HU = 96 px) 은 명세이며, image 처리에서 일관 적용해야 한다. PR 의 정정이 일부 케이스를 정정해도 **명세 룰을 벗어난 계산**라면 다른 케이스에서 회귀 위험이 있다.
