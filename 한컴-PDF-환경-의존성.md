@@ -103,6 +103,35 @@
 
 ---
 
+## 발견 정황 IV (PR #478 Stage 1, 2026-04-30)
+
+`samples/21_언어_기출_편집가능본.hwp` 의 한컴 2010 + 한컴 2020 두 버전 PDF 출력 비교.
+
+| 환경 | PDF 파일 | 정합 |
+|------|---------|------|
+| **한컴 2010** (Windows 편집기) | [samples/21_언어_기출_편집가능본-2010.pdf](https://github.com/edwardkim/rhwp/blob/devel/samples/21_%EC%96%B8%EC%96%B4_%EA%B8%B0%EC%B6%9C_%ED%8E%B8%EC%A7%91%EA%B0%80%EB%8A%A5%EB%B3%B8-2010.pdf) | rhwp 와 **불일치** |
+| **한컴 2020** (Windows 편집기) | [samples/21_언어_기출_편집가능본-2020.pdf](https://github.com/edwardkim/rhwp/blob/devel/samples/21_%EC%96%B8%EC%96%B4_%EA%B8%B0%EC%B6%9C_%ED%8E%B8%EC%A7%91%EA%B0%80%EB%8A%A5%EB%B3%B8-2020.pdf) | rhwp 와 **동일** |
+
+본 샘플은 PR #478 Task #479 (paragraph trailing line_spacing 정합) 의 핵심 검증 자료. 작성자 보고: *"21_언어_기출 p12 23번 박스 y: 1166.0 → 1040.2 (-125.8)"* — Task #479 의 typeset 본질 정정으로 한컴 2020 정답지와 정합.
+
+### 핵심 발견
+
+1. **한컴 2020 = rhwp = 정답지 패턴 재확인**: 발견 정황 III (exam_eng) 와 동일 — 한컴 2020 이 정답, 2010 이 불일치. 본 정황으로 **세 번째 사례** 누적.
+2. **단일 한컴 버전 정답지 의존 위험 누적**: 정황 II (exam_kor) 에서는 한컴 2010 ↔ 2020 ↔ 한컴독스 모두 달랐으나, 정황 III + IV 에서는 한컴 2020 이 정답. **샘플별로 한컴 2010 vs 2020 vs 한컴독스 비교 후 정합 한쪽 채택** 룰 재확인.
+3. **rhwp 의 typeset 본질 정정 영역**: PR #478 의 Task #479 는 paragraph 누적에서 trailing line_spacing 제외 (HWP vpos 정합) — 한컴 2020 의 vpos 알고리즘과 정합. Task #479 의 본 정정이 **한컴 2010 의 부정확한 vpos 처리** 와 어떻게 분기되는지 후속 조사 영역.
+
+### 작업지시자 코멘트 (2026-04-30)
+
+> "타겟 샘플의 한컴 2010, 2020 PDF 내보내기 (역시 이번것도 2020이 rhwp 와 동일 페이지, 2010은 틀림)"
+
+### 후속 조치
+
+- 한컴 2010 / 2020 두 버전 PDF 를 `samples/` 에 commit (2026-04-30) — 본 PR #478 Stage 1 검증 자료로 활용
+- 본 위키 페이지에 발견 정황 IV 추가
+- PR #478 Stage 1 (★ Task 4건: #479 #488 #489 #490) cherry-pick 검증 게이트 통과 (1102 passed)
+
+---
+
 ## 차이의 origin (확인된 가설)
 
 **한컴 편집기 (Windows) ↔ 한글 Viewer (macOS) + macOS 인쇄 다이얼로그** 의 출력 경로 차이.
@@ -215,6 +244,7 @@ PR 본문에 PDF 검증 환경 명시:
 - PR [#360](https://github.com/edwardkim/rhwp/pull/360) (CLOSED) — 정황 I 발견 + 컨트리뷰터의 윈도우 한컴2022 재검증 (35쪽 일치)
 - PR [#434](https://github.com/edwardkim/rhwp/pull/434) / 이슈 [#430](https://github.com/edwardkim/rhwp/issues/430) — 정황 II (한컴 2010 / 2020 / 한컴독스 모두 다름)
 - 이슈 [#345](https://github.com/edwardkim/rhwp/issues/345) (CLOSED) — 정황 III (한컴 2010 부정확, 한컴 2020 정답)
+- PR [#478](https://github.com/edwardkim/rhwp/pull/478) — 정황 IV (21_언어_기출, 한컴 2020 = rhwp 정답, 2010 불일치)
 - 이슈 [#253](https://github.com/edwardkim/rhwp/issues/253) (CLOSED) — Visual Diff 파이프라인 보류
 - v0.7.7 정정 task: [#359](https://github.com/edwardkim/rhwp/issues/359), [#361](https://github.com/edwardkim/rhwp/issues/361), [#362](https://github.com/edwardkim/rhwp/issues/362)
 
