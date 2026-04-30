@@ -64,6 +64,45 @@
 
 ---
 
+## 발견 정황 III (이슈 #345, 2026-04-30)
+
+`samples/exam_eng.hwp` 의 페이지 분할 결과를 한컴 2010 + 한컴 2020 두 버전에서 비교.
+
+| 환경 | PDF 파일 | 페이지 수 |
+|------|---------|----------|
+| **한컴 2010** (Windows 편집기) | [samples/exam_eng-2010.pdf](https://github.com/edwardkim/rhwp/blob/devel/samples/exam_eng-2010.pdf) | **14 쪽** |
+| **한컴 2020** (Windows 편집기) | [samples/exam_eng-2020.pdf](https://github.com/edwardkim/rhwp/blob/devel/samples/exam_eng-2020.pdf) | **8 쪽** |
+| **rhwp v0.7.8** | (현재 출력) | **8 쪽** |
+
+같은 HWP 파일에서 **한컴 2010 (14쪽) ↔ 한컴 2020 (8쪽) 가 6 페이지 차이**.
+
+### 핵심 발견
+
+1. **한컴 2010 자체가 일부 케이스에서 부정확**: 작업지시자 직접 검증 결과 — *"이 샘플에서 2010 버전은 부정확하게 에디터에서 조차 보여집니다"*. 즉 한컴 2010 의 14쪽이 정답지가 아니라 **한컴 2020 의 8쪽이 정답** 케이스.
+2. **단일 버전 의존 위험 재확인**: 발견 정황 I (PR #360) 에서는 한컴 2010 + 한컴 2022 = 일관 (35쪽), 발견 정황 II (PR #434) 에서는 한컴 2010 ↔ 한컴 2020 ↔ 한컴독스 모두 다름. **본 정황은 한컴 2010 자체가 부정확** 한 케이스 — 단일 버전을 권위 기준으로 잡으면 위험.
+3. **"회귀" 가 사실 정정 효과인 경우**: 본 이슈는 PR #343 (Task #321~#332) 후 rhwp 가 9쪽 → 8쪽으로 변화한 것을 "회귀" 로 등록했으나, 한컴 2020 (8쪽) 정답지와 비교하면 **정정 효과** 였음. 메인테이너의 자체 검증 시점에 한컴 2020 정답지를 점검하지 않은 정황.
+
+### 작업지시자 코멘트 (2026-04-30)
+
+> "이 샘플은 한컴 2020 부터 정상 렌더링이 가능한 것으로 판단합니다."
+
+### 후속 조치
+
+- 한컴 2010 / 2020 두 버전 PDF 를 `samples/` 에 commit (2026-04-30) — 컨트리뷰터들이 환경별 차이 비교 가능
+- 이슈 [#345](https://github.com/edwardkim/rhwp/issues/345) close (회귀 아닌 정정 효과 확정)
+- 메모리 `reference_authoritative_hancom.md` 갱신 — **샘플별로 한컴 2010 vs 2020 vs 2022 정답지 비교 후 정합 한쪽 채택** 룰 보강
+
+### 회귀 의심 시 권장 절차
+
+1. 한컴 2010 + 한컴 2020 (또는 한컴 2022) 두 버전 PDF 확보
+2. **두 버전이 일치** 하면 정답지로 사용 가능
+3. **두 버전이 다르면**:
+   - 어느 버전이 정확한지 작업지시자 또는 한컴 사용자 직접 검증
+   - rhwp 결과가 한 쪽과 정합하면 **정답지 일치** 판정 가능
+   - 모두 다르면 복잡 케이스 — 케이스별 정밀 분석
+
+---
+
 ## 차이의 origin (확인된 가설)
 
 **한컴 편집기 (Windows) ↔ 한글 Viewer (macOS) + macOS 인쇄 다이얼로그** 의 출력 경로 차이.
@@ -173,7 +212,9 @@ PR 본문에 PDF 검증 환경 명시:
 - [CONTRIBUTING.md 의 PDF 검증 안내](https://github.com/edwardkim/rhwp/blob/devel/CONTRIBUTING.md)
 
 ### 관련 PR / 이슈
-- PR [#360](https://github.com/edwardkim/rhwp/pull/360) (CLOSED) — 정황 발견 + 컨트리뷰터의 윈도우 한컴2022 재검증 (35쪽 일치)
+- PR [#360](https://github.com/edwardkim/rhwp/pull/360) (CLOSED) — 정황 I 발견 + 컨트리뷰터의 윈도우 한컴2022 재검증 (35쪽 일치)
+- PR [#434](https://github.com/edwardkim/rhwp/pull/434) / 이슈 [#430](https://github.com/edwardkim/rhwp/issues/430) — 정황 II (한컴 2010 / 2020 / 한컴독스 모두 다름)
+- 이슈 [#345](https://github.com/edwardkim/rhwp/issues/345) (CLOSED) — 정황 III (한컴 2010 부정확, 한컴 2020 정답)
 - 이슈 [#253](https://github.com/edwardkim/rhwp/issues/253) (CLOSED) — Visual Diff 파이프라인 보류
 - v0.7.7 정정 task: [#359](https://github.com/edwardkim/rhwp/issues/359), [#361](https://github.com/edwardkim/rhwp/issues/361), [#362](https://github.com/edwardkim/rhwp/issues/362)
 
