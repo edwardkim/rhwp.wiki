@@ -48,6 +48,7 @@ v 3.0.0 이 되면 사람 뿐만 아니라 ai 모델과 에이전트들도 자�
 
 - [Hyper-Waterfall 문서 체계 가이드](Hyper%E2%80%90Waterfall-%EB%AC%B8%EC%84%9C-%EC%B2%B4%EA%B3%84-%EA%B0%80%EC%9D%B4%EB%93%9C) — rhwp 의 문서 구조가 왜 이렇게 설계되었는지
 - [Investigation / Spike PR 가이드](Investigation-PR-%EA%B0%80%EC%9D%B4%EB%93%9C) — "조사도 머지 가능합니다" 패턴
+- [HWPX2HWP Probe 추적 온보딩](HWPX2HWP-Probe-%EC%B6%94%EC%A0%81-%EC%98%A8%EB%B3%B4%EB%94%A9) — 한컴 호환성 손상/배치 문제를 probe 방식으로 추적하는 실전 절차
 
 ### HWP 기술 자료
 
